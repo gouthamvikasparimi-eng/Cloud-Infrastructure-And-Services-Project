@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Overhead Tank Network Management System using IoT and AWS Cloud">
+  <title>HydroNet | Smart Tank Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C15 12 8 19 8 26a12 12 0 0 0 24 0C32 19 25 12 20 4Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M13 27c1 4 4 6 8 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span><strong>HydroNet</strong><small>SMART WATER SYSTEM</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#tanks"><span>▤</span> Tank network</a>
+        <a class="nav-link" href="#automation"><span>⟳</span> Pump control</a>
+        <a class="nav-link" href="#analytics"><span>▥</span> Water analytics</a>
+        <a class="nav-link" href="#modules"><span>▦</span> System modules</a>
+        <a class="nav-link" href="#alerts"><span>♧</span> Alerts <i class="nav-count" id="navAlertCount">2</i></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="cloud-card">
+          <div class="cloud-icon">☁</div>
+          <div><b>Cloud connection</b><small><span class="live-dot"></span> Demo environment</small></div>
+        </div>
+        <div class="profile"><div class="avatar">HN</div><div><b>Apartment Admin</b><small>System administrator</small></div><button class="more-btn" aria-label="More options">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><span class="connection"><i class="live-dot"></i> System online</span><button class="icon-btn" id="refreshBtn" title="Refresh demo data">↻</button><div class="top-avatar">HN</div></div>
+      </header>
+
+      <section class="page-wrap" id="overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">WATER NETWORK CONTROL CENTER</div><h1>Good day, Administrator <span>✦</span></h1><p>Monitor your apartment's water network from one place.</p></div>
+          <div class="heading-date"><span class="calendar-icon">▦</span><span><b id="currentDate">Today</b><small>Live system overview</small></span></div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-copy"><div class="hero-kicker"><span class="pulse"></span> NETWORK STATUS</div><h2>Every drop<br><em>counts.</em></h2><p>Smart monitoring and automated control for a more efficient water network.</p><a href="#tanks" class="hero-link">Explore tank network <span>↗</span></a></div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="water-drop">⌄</div><div class="tank-illustration"><div class="tank-top"></div><div class="tank-water" id="heroWater"></div><div class="tank-shine"></div><div class="tank-label">TANK 01</div></div>
+            <div class="art-tag tag-level"><span class="tag-dot"></span><span><b id="heroLevel">78%</b><small>Average level</small></span></div>
+            <div class="art-tag tag-cloud"><span>☁</span><span><b>AWS IoT</b><small>Connected</small></span></div>
+          </div>
+          <div class="hero-foot"><span>⌁ &nbsp; Live sensor simulation</span><span>Last sync: <b id="lastSync">just now</b></span></div>
+        </div>
+
+        <div class="section-title"><div><h2>Network at a glance</h2><p>Key performance indicators across all connected tanks.</p></div><span class="updated-label"><i class="live-dot"></i> UPDATING LIVE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total water stored</span><span class="stat-icon blue">◉</span></div><div class="stat-value"><strong id="totalStored">18,420</strong><small>L</small></div><div class="stat-bottom"><span class="trend positive">↗ 4.8%</span><span>vs. yesterday</span></div><div class="mini-bars"><i style="height:34%"></i><i style="height:49%"></i><i style="height:42%"></i><i style="height:67%"></i><i style="height:56%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:100%"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Average tank level</span><span class="stat-icon teal">◒</span></div><div class="stat-value"><strong id="avgLevel">78</strong><small>%</small></div><div class="stat-bottom"><span class="trend positive">Healthy</span><span>network capacity</span></div><div class="progress-line"><span id="avgProgress" style="width:78%"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Water used today</span><span class="stat-icon orange">⌁</span></div><div class="stat-value"><strong id="usedToday">6,280</strong><small>L</small></div><div class="stat-bottom"><span class="trend positive">↘ 2.1%</span><span>less than yesterday</span></div><div class="sparkline"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 28 C15 20 20 25 34 16 S55 29 70 17 S91 9 105 18 S128 8 140 14 S162 5 180 8" fill="none" stroke="#ed9b52" stroke-width="2.5" stroke-linecap="round"/></svg></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active pumps</span><span class="stat-icon purple">⟳</span></div><div class="stat-value"><strong id="activePumps">1</strong><small>/ 3</small></div><div class="stat-bottom"><span class="trend neutral">Operational</span><span>pump units</span></div><div class="pump-indicators"><i class="on"></i><i></i><i></i><span>1 running · 2 standby</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel tank-panel" id="tanks">
+            <div class="panel-heading"><div><h2>Tank network</h2><p>Real-time water level across connected tanks.</p></div><button class="text-btn" id="simulateBtn">↻ Simulate update</button></div>
+            <div class="tank-grid" id="tankGrid">
+              <article class="tank-card"><div class="tank-card-head"><span class="tank-id">TANK 01</span><span class="status-pill good">● Normal</span></div><div class="tank-visual"><div class="tank-shell"><div class="tank-fill" style="height:82%"></div><span class="tank-waterline"></span></div><div class="tank-percent">82<small>%</small></div></div><div class="tank-name">Main overhead tank</div><div class="tank-meta"><span>Capacity</span><b>10,000 L</b></div><div class="tank-meta"><span>Current volume</span><b>8,200 L</b></div></article>
+              <article class="tank-card"><div class="tank-card-head"><span class="tank-id">TANK 02</span><span class="status-pill warning">● Low level</span></div><div class="tank-visual"><div class="tank-shell"><div class="tank-fill low" style="height:34%"></div><span class="tank-waterline"></span></div><div class="tank-percent">34<small>%</small></div></div><div class="tank-name">Block B overhead tank</div><div class="tank-meta"><span>Capacity</span><b>8,000 L</b></div><div class="tank-meta"><span>Current volume</span><b>2,720 L</b></div></article>
+              <article class="tank-card"><div class="tank-card-head"><span class="tank-id">TANK 03</span><span class="status-pill good">● Normal</span></div><div class="tank-visual"><div class="tank-shell"><div class="tank-fill" style="height:91%"></div><span class="tank-waterline"></span></div><div class="tank-percent">91<small>%</small></div></div><div class="tank-name">Block C overhead tank</div><div class="tank-meta"><span>Capacity</span><b>6,000 L</b></div><div class="tank-meta"><span>Current volume</span><b>5,460 L</b></div></article>
+            </div>
+          </section>
+
+          <section class="panel pump-panel" id="automation">
+            <div class="panel-heading"><div><h2>Pump management</h2><p>Automated water distribution control.</p></div><span class="auto-badge">AUTO MODE</span></div>
+            <div class="pump-feature"><div class="pump-symbol">⟳</div><div><b>Main supply pump</b><small><i class="live-dot"></i> <span id="pumpStatusText">Running normally</span></small></div><label class="switch"><input type="checkbox" id="pumpToggle" checked><span class="slider"></span></label></div>
+            <div class="pump-reading"><div><span>Current flow rate</span><b id="flowRate">24.6 <small>L/min</small></b></div><div><span>Motor status</span><b id="motorStatus">Active</b></div></div>
+            <div class="automation-note"><span>✦</span><p><b>Smart automation enabled</b><br>System can switch pumps based on configured tank thresholds. Demo controls do not operate physical hardware.</p></div>
+            <button class="outline-btn" id="autoToggle">Disable auto mode</button>
+          </section>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel chart-panel" id="analytics">
+            <div class="panel-heading"><div><h2>Water consumption</h2><p>Daily usage trend across the apartment.</p></div><select id="chartRange" aria-label="Chart time range"><option value="week">This week</option><option value="month">This month</option></select></div>
+            <div class="chart-summary"><b id="chartTotal">42,860 <small>L</small></b><span class="trend positive">↘ 6.4% <small>vs. previous period</small></span></div>
+            <div class="chart" id="usageChart"><div class="chart-y"><span>10k</span><span>7.5k</span><span>5k</span><span>2.5k</span><span>0</span></div><div class="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b9baf" stop-opacity=".25"/><stop offset="1" stop-color="#3b9baf" stop-opacity="0"/></linearGradient></defs><path id="chartArea" d="M0 95 C40 80 50 110 100 82 S160 70 200 94 S260 45 300 60 S360 75 400 48 S460 65 500 35 S560 45 600 20 L600 190 L0 190Z" fill="url(#chartFill)"/><path id="chartLine" d="M0 95 C40 80 50 110 100 82 S160 70 200 94 S260 45 300 60 S360 75 400 48 S460 65 500 35 S560 45 600 20" fill="none" stroke="#3194a8" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><div class="chart-x" id="chartLabels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div>
+          </section>
+          <section class="panel alerts-panel" id="alerts">
+            <div class="panel-heading"><div><h2>Recent alerts</h2><p>Events that may need your attention.</p></div><a class="text-btn" href="#alerts">View all</a></div>
+            <div class="alert-list" id="alertList">
+              <div class="alert-item"><span class="alert-icon amber">!</span><div><b>Low water level detected</b><p>Tank 02 · Level below 40% threshold</p><small>Today, 10:42 AM</small></div><span class="alert-dot"></span></div>
+              <div class="alert-item"><span class="alert-icon blue">⌁</span><div><b>Flow rate variation</b><p>Supply line · Review water usage pattern</p><small>Today, 09:18 AM</small><span class="demo-tag">DEMO EVENT</span></div><span class="alert-dot"></span></div>
+              <div class="alert-item"><span class="alert-icon green">✓</span><div><b>Tank 01 filled successfully</b><p>Main overhead tank · Pump cycle completed</p><small>Yesterday, 06:30 PM</small></div></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel modules-panel" id="modules">
+          <div class="panel-heading"><div><h2>System modules</h2><p>Core building blocks of the IoT and AWS water management platform.</p></div><span class="module-count">10 MODULES</span></div>
+          <div class="modules-grid">
+            <article class="module-card"><span class="module-icon aqua">◒</span><div><b>01 · Water level monitoring</b><p>Ultrasonic sensors and float switches track tank levels continuously.</p><small>HC-SR04 · Float switch</small></div></article>
+            <article class="module-card"><span class="module-icon orange">⌁</span><div><b>02 · Flow & leakage detection</b><p>Measures flow and flags unusual usage patterns for inspection.</p><small>Flow sensor · ESP32</small></div></article>
+            <article class="module-card"><span class="module-icon purple">▣</span><div><b>03 · IoT data acquisition</b><p>Collects and prepares sensor readings at the device level.</p><small>ESP32 microcontroller</small></div></article>
+            <article class="module-card"><span class="module-icon blue">⌘</span><div><b>04 · Cloud communication</b><p>Securely transfers device telemetry to the cloud over MQTT.</p><small>AWS IoT Core · MQTT</small></div></article>
+            <article class="module-card"><span class="module-icon gold">λ</span><div><b>05 · Cloud data processing</b><p>Evaluates thresholds and triggers processing workflows.</p><small>IoT Rules · AWS Lambda</small></div></article>
+            <article class="module-card"><span class="module-icon green">▤</span><div><b>06 · Data storage</b><p>Stores current readings and historical water records.</p><small>DynamoDB · Amazon S3</small></div></article>
+            <article class="module-card"><span class="module-icon aqua">⟳</span><div><b>07 · Automated pump control</b><p>Coordinates pump operation using configured demand rules.</p><small>ESP32 · Relay module</small></div></article>
+            <article class="module-card"><span class="module-icon rose">♧</span><div><b>08 · Alerts & notifications</b><p>Notifies administrators about low levels and possible faults.</p><small>Amazon SNS</small></div></article>
+            <article class="module-card"><span class="module-icon blue">▥</span><div><b>09 · Web dashboard</b><p>Visualizes tank levels, pump state, alerts, and consumption.</p><small>HTML · CSS · JavaScript</small></div></article>
+            <article class="module-card"><span class="module-icon purple">◷</span><div><b>10 · Cloud monitoring & analytics</b><p>Monitors cloud operations and helps analyze usage trends.</p><small>CloudWatch · Analytics</small></div></article>
+          </div>
+        </section>
+        <footer><span>© 2026 HydroNet · Smart Overhead Tank Network Management</span><span>IoT + AWS Cloud <b>·</b> Frontend demonstration</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
